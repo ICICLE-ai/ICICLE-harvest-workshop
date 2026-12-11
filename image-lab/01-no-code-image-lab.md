@@ -4,7 +4,7 @@
 
 **Where to find it:** ICICLE services board → **No-Code Image Lab**
 
-**Time:** about 15 minutes
+> New to a term such as SAHI, NMS or COCO JSON? See the glossary in the [README](../README.md#glossary).
 
 **Workshop data:**
 
@@ -60,6 +60,8 @@ In the **Browse Tapis files** dialog:
 
 ## Step 6: Build a pre-processing pipeline
 
+**Why pre-process?** The workshop image is a soybean plantation. To manage a soybean crop, growers need to count the beans and pods, ideally per plant, and to measure plant density. Before the images go to training and inference, we enhance the pods so they stand out from the leaves and soil. **HSV adjust** shifts the colours so the pods look different from the foliage, and **Invert** flips the brightness to make them stand out more. That makes the pods easier and more consistent for the model to find.
+
 1. Click any operation in the left panel to add it to the pipeline. For example, add **Color space → HSV adjust** and then **Color space → Invert**.
 2. The **Processed** panel updates straight away.
 3. Use the controls on each step in the right panel:
@@ -78,7 +80,7 @@ Use the three numbered buttons at the top right of the page:
 
 1. **Download `operations.json`:** saves your pipeline to a file.
 2. **Import `operations.json`:** loads a pipeline you saved earlier, or one from a colleague.
-3. **Configure a batch job:** runs the same pipeline on every image in a folder. Use `/demo/preprocess` on `expanse-tapis-static`.
+3. **Configure a batch job:** runs the same pipeline on every image in a folder. You won't configure or submit a batch job in this workshop; it's shown so you know the option exists.
 
 ![Export, import and batch](images/07_export_import_batch.png)
 
@@ -90,7 +92,6 @@ Use the three numbered buttons at the top right of the page:
 - [ ] I loaded an image from `expanse-tapis-static:/demo/preprocess`.
 - [ ] I built a pipeline with at least two steps, then toggled and reordered them.
 - [ ] I downloaded my pipeline as `operations.json`.
-- [ ] I set up a batch job for the `/demo/preprocess` folder.
 
 ## Troubleshooting
 

@@ -11,4 +11,27 @@ Step-by-step guides for the hands-on sessions. Each guide has its own folder, wi
 
 **Slides:** each session has its own deck next to its guide. The slides follow the guide step by step: each slide title matches a heading in the guide, the text and tables are copied from it, and the footer names the guide file.
 
+## Glossary
+
+| Term | What it means |
+|---|---|
+| **Tapis** | The system that sends your work to supercomputers such as Expanse and tracks it. |
+| **Expanse** | The San Diego Supercomputer Center's (SDSC) supercomputer, where the workshop jobs run. |
+| **HPC** | High-performance computing: large shared computers (supercomputers) for heavy jobs. |
+| **SLURM account / allocation** | The project account that pays for computer time on a supercomputer. |
+| **SAM3** | Segment Anything Model 3, an AI model that finds and outlines objects from a click, an example or a word. |
+| **SAHI** | Slicing Aided Hyper Inference: cuts a large image into overlapping tiles so small objects are easier to find. |
+| **Proposal** | A candidate box the AI thinks *might* contain an object. Proposals still need a label. |
+| **Objectness** | A score for how likely a proposal is to be a real object rather than background. |
+| **Embedding** | A list of numbers that describes what an image patch looks like, so similar-looking objects get similar numbers. |
+| **Class support** | The embedding for one class (for example "rust spot"), built from the examples you labelled. |
+| **IoU** | Intersection over Union: how much two boxes overlap, from 0 (not at all) to 1 (exactly). |
+| **NMS** | Non-maximum suppression: when boxes overlap a lot (high IoU), keeps the best one and drops the rest. |
+| **mAP** | Mean average precision: one accuracy score for a detection model. Higher is better. |
+| **COCO JSON** | A standard file format for image labels, read by most AI training tools. |
+| **Triage** | In ProtoRCD, the service that decides which proposals it can label on its own and which need a person. |
+| **RCD (Resolve, Clear, Defer)** | The three things the ProtoRCD triage does with a proposal: label it on its own (resolve), discard it as background (clear), or hand it to a person (defer). |
+| **Calibration batch** | A random set of proposals you label first, so the triage learns how confident it must be. |
+| **Ground truth** | Labels checked by a person and trusted as correct. |
+
 **Before you start:** sign in to the ICICLE services board with your Google account by following [account-setup/00-account-setup.md](account-setup/00-account-setup.md). The links to every service are in its left sidebar.

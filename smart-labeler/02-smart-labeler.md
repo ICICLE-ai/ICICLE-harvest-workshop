@@ -4,11 +4,13 @@
 - **Class supports:** the 7-step pipeline you'll see today.
 - **ProtoRCD:** proposals, embeddings, and then human-in-the-loop triage.
 
+**Which one to use:** Class supports suits a dataset where you can label a few examples of each class and let the pipeline find the rest. ProtoRCD suits a large set of candidate objects (proposals) where human labelling time is the bottleneck: you only label the ones the system is unsure about.
+
 **Where to find it:** ICICLE services board → **Smart Labeling Service for Object Detection**
 
-**Time:** about 25 minutes
-
 **What you'll use:** the shared **Demo Pipeline**, which comes with pre-loaded data. You won't create a pipeline or submit any HPC jobs.
+
+> New to a term such as SAHI, NMS or COCO JSON? See the glossary in the [README](../README.md#glossary).
 
 > To learn about every option in more depth, see the Smart Labeler README: <https://github.com/ICICLE-ai/smart_labeler>
 
@@ -60,7 +62,7 @@ Each number on the screenshot matches a row in the table below.
 
 | # | Control | What it does |
 |---|---|---|
-| 1–4 | Download / Import / Save / Save As | Download annotations to your computer, import a COCO or Default JSON file, save to a Tapis path, or save to a new path |
+| 1–4 | Download / Import / Save / Save As | Download annotations to your computer, import a COCO or Default JSON file, save to a Tapis path, or save to a new path. **In this workshop use Download (1) only. Never use Save (3) or Save As (4) on the shared Demo Pipeline.** |
 | 5–7 | Zoom in / Zoom out / Reset | Navigate the image. The mouse wheel zooms around the pointer. |
 | 8 | **Draw** | Draw a box with two clicks (one corner, then the opposite corner) or by click-dragging. Press **Enter** to finish a box or **Esc** to cancel it. |
 | 9 | **Edit box** | Move or resize an existing box |
@@ -151,7 +153,7 @@ SAM3 labels every orange it finds across the whole image. Now use the **Confiden
 
 ![Text Prompt with a confidence threshold](images/11_text_prompt_confidence.png)
 
-### Step 9: Explore on your own
+### Step 9 (optional): Explore on your own
 
 - Try **all three modes on different images**, for example leaves, ecology images and fertilizer pellets.
 - Turn **SAHI** on and off on a dense image, such as the pellets, and compare how many objects are found.
@@ -159,11 +161,11 @@ SAM3 labels every orange it finds across the whole image. Now use the **Confiden
 - Add a second **label**, add a **flag** such as **Needs Review** to a doubtful box, and then use **Filter by label / flag**.
 - Change the **line thickness (12)** and turn **label names (13)** on and off.
 
-> This is a shared demo pipeline, so please **don't click Save** over its annotations. If you want to keep your work, use **Download (1)** to save a copy to your computer.
+> Many people use this demo pipeline at the same time. Use **Download (1)** to keep a copy of your work on your computer, and **never click Save (3) or Save As (4)**: they would overwrite everyone's annotations.
 
 ---
 
-## Part D: Look through the rest of the pipeline (view only)
+## Part D (optional): Look through the rest of the pipeline (view only)
 
 You don't need to enter anything here. Click each chip in the top bar, or **Next Step**, and look at what the demo pipeline has already produced.
 

@@ -1,18 +1,18 @@
 # Hands-on 3: ProtoRCD — Human-in-the-Loop Object Detection
 
-**What it does:** ProtoRCD is the human-in-the-loop workflow inside the Smart Labeling Service. It labels a large set of object proposals with as little human effort as possible:
+**What it does:** ProtoRCD is the human-in-the-loop workflow inside the Smart Labeling Service. **RCD** stands for **Resolve, Clear and Defer**, the three things the triage does with each proposal: label it on its own (resolve), discard it as background (clear), or hand it to you (defer). It labels a large set of object proposals with as little human effort as possible:
 
 1. **SAM3** finds candidate objects (*proposals*) in every image.
 2. **DINOv3** and **BioCLIP** turn each proposal into an embedding.
 3. A **triage** service asks you to label a small random *calibration batch*. It then auto-labels every proposal it is confident about and sends only the uncertain ones back to you, in small rounds.
 
-In the example run below, a person labelled **93** proposals and the triage decided the other **1,193** on its own.
+In the example run below, a person labelled **93** proposals and the triage decided the other **1,193** on its own. These automatic decisions are **not ground truth**: they are the triage's best guesses. The spot-check in Step 8, with its 95% range for the triage's accuracy, is how you judge whether to trust them.
 
 **Where to find it:** ICICLE services board → **Smart Labeling Service for Object Detection** → **Get started** (Dashboard)
 
-**Time:** about 20 minutes
+**What you'll use:** proposals and embeddings that have already been computed, on a zebra/giraffe wildlife dataset. ProtoRCD was developed on animal datasets like this one, so the same workflow suits **animal husbandry**, for example counting or identifying livestock in drone or camera images. You won't submit any HPC jobs. You'll go straight to labelling.
 
-**What you'll use:** proposals and embeddings that have already been computed, on a zebra/giraffe wildlife dataset. You won't submit any HPC jobs. You'll go straight to labelling.
+> New to a term such as SAHI, NMS or COCO JSON? See the glossary in the [README](../README.md#glossary).
 
 > For the full ProtoRCD reference, including how to run the proposal and embedding jobs yourself, see the Smart Labeler README: <https://github.com/ICICLE-ai/smart_labeler#how-to-run-a-protorcd-pipeline>
 
@@ -31,7 +31,7 @@ Open the Smart Labeler **Dashboard** (Services board → Smart Labeling Service 
 | # | Field | Value |
 |---|---|---|
 | 1 | Pipeline Name | `HIL pipeline <your name>` |
-| 2 | SLURM Account | The workshop allocation your instructor gives you. The screenshot shows `PAS3594` as an example. |
+| 2 | SLURM Account | `uot260` (the workshop's Expanse allocation) |
 | 3 | Detection approach | **ProtoRCD (human-in-the-loop)** |
 | – | Description | Optional, for example `trial 1` |
 | 4 | | Click **Create & Open** |
@@ -132,7 +132,7 @@ Label each batch in the same way and submit it. Keep watching the progress cards
 
 | # | Option | What it does |
 |---|---|---|
-| 1 | **Check the automatic decisions:** set a Sample size (for example `50`), then click **Draw a sample** | You label a random sample of the triage's own decisions. The page then reports the agreement and a 95% range for the triage's accuracy. If that's not good enough, add more rounds. |
+| 1 | **Check the automatic decisions:** set a Sample size (for example `50`), then click **Draw a sample** | You label a random sample of the triage's own decisions. The page then reports the agreement and a 95% range for the triage's accuracy. Do this before you use the labels: the auto-decisions are not ground truth. If the accuracy is not good enough, add more rounds. |
 | 2 | **Review in the annotator:** click **Open in the annotator** | Opens the full images so you can confirm, fix, flag or delete every box. Keep both checkboxes ticked. Auto-decided boxes are flagged **auto-decided**, and undecided ones are added as `unknown` with a **Needs Review** flag. |
 | 3 | **Export as is:** click **Download COCO** or **Save next to the embeddings on HPC** | Gives you a COCO file of every labelled object. Your labels take priority, then spot-check corrections, then the triage's decisions. |
 
