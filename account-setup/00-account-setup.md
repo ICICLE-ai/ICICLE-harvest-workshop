@@ -31,3 +31,33 @@
 **8.** Confirm that your Gmail address appears in the bottom-left corner below **Chatbot**.
 
 ![Signed-in account next to the gear icon, with the personal address hidden.](images/08.png)
+
+## Step 9: Find your Tapis username
+
+Click your account in the bottom-left corner of the services board (the gear icon below **Chatbot**). The **Settings** window opens on **Session**. Your **Tapis username** is the name at the top of the Session card. Copy the whole thing, including `@gmail.com` if it is there.
+
+![Settings → Session: your Tapis username at the top of the card](images/09.png)
+
+## Step 10: Add your details to the workshop sheet
+
+Open the [workshop sign-up sheet](https://docs.google.com/spreadsheets/d/1PxUkFs_0X4NjpOBkMEuK6P3I_ukl7W8Yae_HNZDtnU4/edit?usp=sharing) and add a row with:
+
+| Column | What to enter |
+|---|---|
+| **Name** | Your full name |
+| **Email** | The email address you signed in with |
+| **Tapis username** | The username from Step 9, exactly as shown |
+
+The workshop team uses this to give your account access to the workshop data and allocation.
+## You are ready when…
+
+Check that your new account can read the workshop data before the hands-on sessions start:
+
+1. Open **No-Code Image Lab** from the left sidebar.
+2. In the dropdown at the top, choose **Tapis file system**, then click **Open image**.
+3. Set **Tapis system** to `expanse-tapis-static` and **Path** to `/demo/preprocess`, then press Enter.
+4. **You are ready** when you see a list of images (`DJI_0075_0.bmp`, `DJI_0091_0.bmp` and others), as below.
+
+If the list is empty, or you see an error such as **403** or "permission denied", your account can't reach the workshop data yet. Tell a mentor before the hands-on sessions start. They can also check that you can save to `/shared/output/<yourname>`, which the ProtoRCD session (Hands-on 3) needs.
+
+![Browse Tapis files showing the workshop images in /demo/preprocess](../image-lab/images/05_browse_tapis_files.png)
