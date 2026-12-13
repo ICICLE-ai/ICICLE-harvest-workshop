@@ -2,7 +2,7 @@
 
 **What it does:** In this guide you will train an AI model that looks at photos of apple leaves and draws outlines around spots of disease. You will run it on **Expanse**, the San Diego Supercomputer Center's (SDSC) supercomputer, straight from the No-Code Workflow Studio. You won't need a terminal at all.
 
-**You do not need to know how to code.** You will connect blocks on a screen, fill in a few settings and click Run. Go step by step. If something looks different from the pictures, raise your hand and a mentor will help.
+**You do not need to know how to code.** You will connect blocks on a screen, fill in a few settings and click Run. Go step by step. If something looks different from the pictures, raise your hand and a mentor will help. Trying this after the session? See [Getting help](#getting-help) at the end of this guide.
 
 ## Before you start
 
@@ -319,6 +319,15 @@ A **checkpoint** is a file of model weights to start training from, such as `yol
 | The folder browser says your session has expired | Log out, log back in at **icicleai.tapis.io**, and try again. |
 | Too many or too few outlines | Change the **Confidence threshold** in Model Inference (Step 8.2). |
 | Training fails at the start while downloading the model | The compute node may not reach the internet. In Model Training, pick **Other checkpoint / my own weights…** and enter `/demo/workflow/weights/yolo11n-seg.pt` (see [Try it later](#try-it-later-use-a-different-yolo-checkpoint)). |
-| A step says **FAILED** | Click it and read the logs, then ask a mentor. |
+| A step says **FAILED** | Click it and read the logs, then ask a mentor, or after the session see [Getting help](#getting-help). |
 
-> Stuck for more than 5 minutes? Raise your hand and a mentor will come help. Good luck, and have fun!
+## Getting help
+
+**During the session:** stuck for more than 5 minutes? Raise your hand and a mentor will come help.
+
+**After the session**, when you're experimenting on your own (for example with [Try it later](#try-it-later)):
+
+- **Live help on Zoom:** join the [workshop help meeting](https://osu.zoom.us/j/92702297448?pwd=aeHnrJhxkw4urjEElD4gkAaEQgknq7.1). The link stays active, so you can drop in and get help on the spot.
+- **Email:** write to [brundayogananda.1@osu.edu](mailto:brundayogananda.1@osu.edu?cc=subramoni.1@osu.edu), with a copy (cc) to subramoni.1@osu.edu. Say which step you were on, and include a screenshot or the error message from the logs.
+
+Good luck, and have fun!

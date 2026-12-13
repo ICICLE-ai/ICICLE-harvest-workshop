@@ -8,8 +8,18 @@ Step-by-step guides for the hands-on sessions. Each guide has its own folder, wi
 | 1 | No-Code Image Lab (OpenCV pre-processing) | [image-lab/01-no-code-image-lab.md](image-lab/01-no-code-image-lab.md) | [01-no-code-image-lab.pptx](image-lab/01-no-code-image-lab.pptx) |
 | 2 | Smart Labeling Service for Object Detection | [smart-labeler/02-smart-labeler.md](smart-labeler/02-smart-labeler.md) | [02-smart-labeler.pptx](smart-labeler/02-smart-labeler.pptx) |
 | 3 | ProtoRCD: Human-in-the-Loop Detection | [protorcd/03-protorcd.md](protorcd/03-protorcd.md) | [03-protorcd.pptx](protorcd/03-protorcd.pptx) |
+| 4 | Train an AI model on Expanse with the No-Code Workflow Studio | [workflow-studio/04-workflow-studio-expanse.md](workflow-studio/04-workflow-studio-expanse.md) | [04-workflow-studio-expanse.pptx](workflow-studio/04-workflow-studio-expanse.pptx) |
 
 **Slides:** each session has its own deck next to its guide. The slides follow the guide step by step: each slide title matches a heading in the guide, the text and tables are copied from it, and the footer names the guide file.
+
+## Getting help
+
+**During a session:** raise your hand and a mentor will come to help.
+
+**After the sessions:** you're welcome to keep experimenting on your own. If you get stuck:
+
+- **Live help on Zoom:** join the [workshop help meeting](https://osu.zoom.us/j/92702297448?pwd=aeHnrJhxkw4urjEElD4gkAaEQgknq7.1). The link stays active, so you can drop in and get help on the spot.
+- **Email:** write to [brundayogananda.1@osu.edu](mailto:brundayogananda.1@osu.edu?cc=subramoni.1@osu.edu), with a copy (cc) to subramoni.1@osu.edu. Say which guide and step you were on, and include a screenshot or the error message from the logs.
 
 ## Glossary
 
