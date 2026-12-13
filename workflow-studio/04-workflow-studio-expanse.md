@@ -6,6 +6,8 @@
 
 **You do not need to know how to code.** You will connect blocks on a screen, fill in a few settings and click Run. Go step by step. If something looks different from the pictures, raise your hand and a mentor will help. Trying this after the session? See [Getting help](#getting-help) at the end of this guide.
 
+**Time:** once you click **Verify & launch** (Step 10), the run takes about **60 to 75 minutes**: training about 45 to 60 minutes, inference about 10 minutes, and up to 5 minutes for everything else. Jobs can also wait longer in the shared GPU queue when many people submit at once. That is longer than the session, so **start your full run, then do the [fallback workflow](#fallback-run-inference-with-a-ready-trained-model)** to see results during the session. Come back to your own run's results (Step 11) when it finishes.
+
 ## Before you start
 
 1. Open <https://icicleai.tapis.io> in your browser. This is the portal you use to get to everything.
@@ -13,6 +15,10 @@
 3. From the list of services, choose **No-Code Workflow Studio**.
 
 > Wherever you see **brijesh** in a folder path in this guide or its pictures, replace it with **your own name**. For example, `/users/brijesh/experimentation/` becomes `/users/jsmith/experimentation/`. That way your files don't mix with anyone else's.
+>
+> You type this folder in **four places**: Run defaults (Step 1), the server settings for **Model Training** and for **Model Inference** (Step 7.3), and Run storage (Step 10).
+>
+> **Common slip:** typing your name differently in one of the four places, such as `jsmith` in one and `JSmith` or `j smith` in another. Pick one spelling, all lowercase with no spaces, and type it exactly the same way every time.
 
 ## The big picture
 
@@ -21,6 +27,7 @@
 3. **Fill in the settings** (Steps 5 to 8): tell each block where the pictures are and how to work.
 4. **Run it on Expanse** (Steps 9 and 10).
 5. **Look at your results** (Step 11).
+   **Short on time?** Use the [fallback workflow](#fallback-run-inference-with-a-ready-trained-model), which skips training and runs a model that was trained ahead of time.
 6. **Optional, after the session:** [Try it later](#try-it-later): change one setting, use your own pictures or try another model.
 
 ## Words to know
@@ -75,7 +82,7 @@ In this workshop every job runs on **Expanse (SDSC)**. These are the settings ev
 
 3. Click **Save defaults**.
 
-> **Heads up:** in the picture the work dir says **brijesh**. Type **your own name** there instead.
+> **Heads up (name 1 of 4):** in the picture the work dir says **brijesh**. Type **your own name** there instead.
 
 ![Run defaults: click the button at the top right, then fill in these settings](images/01_run_defaults.png)
 
@@ -116,6 +123,8 @@ Dots on the **right** of a block are outputs. Dots on the **left** are inputs. T
 4. Click **Confirm Save**. You'll go back to the canvas.
 
 ![Save Workflow Template](images/04_save_template.png)
+
+> **Checkpoint:** your canvas should show **6 blocks** (2 Image Directory, Model Training, Visualization, Model Inference, Smart Labeler) and **6 connections**, matching the table in Step 3. Check that each line ends at the right input: for example, Image Directory #1 goes to **dataset** on Model Training, and Model Training's **model** output goes to Model Inference. Fix any wrong line now; a wiring mistake only shows up after the job has run.
 
 ### Step 5: Learn the two settings icons
 
@@ -179,15 +188,17 @@ Click **Save Configuration** when you're done.
 
 Click the purple chip icon on **Model Training**, enter these values, then click **Save**. Do the **same** on the **Model Inference** block.
 
+> **Name 2 and 3 of 4:** the job working directory in the picture says **brijesh**. On **both** blocks, type your own name, spelled exactly as in Step 1.
+
 | Setting | Enter |
 |---|---|
 | **Execution system** | `expanse-tapis-static` |
 | **Queue** | `tapisGPUshared` |
 | **Job working directory** | `/users/<your-name>/experimentation` |
 | **Node count** | 1 |
-| **Cores per node** | 2 |
+| **Cores per node** | 10 |
 | **Memory (MB)** | 16000 |
-| **Max runtime (minutes)** | 45 |
+| **Max runtime (minutes)** | 60 |
 | **GPUs** | 1 |
 
 ![Run configuration for training and inference](images/07_run_configuration.png)
@@ -222,6 +233,15 @@ Click **Save New Version** at the top right. **Do this every time you change any
 
 ![Save New Version](images/09_save_new_version.png)
 
+> **Checkpoint:** before you run, check that:
+>
+> - both Image Directory blocks point at the right folders: training pictures in #1 (Step 6) and test pictures in #2 (Step 8.1),
+> - Model Training and Model Inference **both** have their server settings, with queue `tapisGPUshared` and 1 GPU (Step 7.3),
+> - the Model Inference block shows the green **Matches the connected Model Training step** banner (Step 8.2),
+> - you clicked **Save New Version** after your last change.
+>
+> The training job can take up to an hour, so a minute spent checking now can save you a rerun.
+
 ### Step 10: Run the workflow on Expanse
 
 1. Click the green **Run Workflow** button at the top. A panel opens on the right.
@@ -242,12 +262,14 @@ Click **Save New Version** at the top right. **Do this every time you change any
 
 | Setting | Enter |
 |---|---|
-| **Work dir** | `/users/<your-name>/experimentation` (replace **brijesh** with your own name) |
+| **Work dir** | `/users/<your-name>/experimentation` (**name 4 of 4:** replace **brijesh** with your own name, spelled exactly as in Step 1) |
 | **Archive system** | `expanse-tapis-static` |
 | **Archive dir** | Leave empty. Outputs go to `…/experimentation/wf_runs`. |
 | **Containers dir** | `/demo/workflow/containers` |
 
 4. Click **Verify & launch**.
+
+> **How long it takes:** training takes about 45 to 60 minutes and inference about 10 minutes, so expect about **60 to 75 minutes** in all, plus any wait in the GPU queue. While it runs, build the [fallback workflow](#fallback-run-inference-with-a-ready-trained-model).
 
 ![Run workflow: storage. Put your own name in the work dir](images/10_run_storage.png)
 
@@ -285,6 +307,51 @@ Click the **Smart Labeler** block. It opens the test pictures with the outlines 
 > **Checkpoint:** you trained a real AI model on Expanse, then checked its scores and its outlines.
 
 **What next?** Write down your four scores, then try to beat them: train for more **epochs**, pick a bigger **model**, or change the **confidence threshold**. Change **one setting at a time**, so you know what made the difference. See [Try it later](#try-it-later) for how.
+
+---
+
+## Fallback: run inference with a ready-trained model
+
+Use this if your training job won't finish in time, for example because the GPU queue is busy or the session is ending. This workflow skips training: a **Pretrained Model** block hands Model Inference a model that was already trained on the same apple-leaf pictures, saved at `/demo/workflow/weights/best.pt`. Everything else is set up the same way as in the main steps.
+
+**Time:** about 10 to 15 minutes after you click **Verify & launch**: inference about 10 minutes, plus up to 5 minutes for everything else.
+
+### F1: Create the template and add the blocks
+
+1. Go back to the Workflow Templates page and click **Create New Template** (as in Step 2).
+2. Drag these **four** blocks onto the canvas: **Pretrained Model**, **Image Directory**, **Model Inference** and **Smart Labeler**.
+3. Connect them:
+
+| From this block | Output | To this block | Input |
+|---|---|---|---|
+| Pretrained Model | model | Model Inference | model |
+| Image Directory | images | Model Inference | images |
+| Image Directory | images | Smart Labeler | images |
+| Model Inference | annotations | Smart Labeler | resume_annotations |
+
+4. Save the template as in Step 4, with a name such as *Apple leaf - inference (expanse-tapis-static)* and allocation account **`uot260`**.
+
+![The fallback workflow: Pretrained Model and Image Directory feed Model Inference, which feeds Smart Labeler](images/13_fallback_workflow.png)
+
+> **Checkpoint:** your canvas should show **4 blocks** and **4 connections**. There is no Model Training or Visualization block in this workflow.
+
+### F2: Point Pretrained Model at the ready-trained weights
+
+1. Click the gear icon on the **Pretrained Model** block.
+2. For the system, pick **`expanse-tapis-static`**.
+3. For the path, enter `/demo/workflow/weights/best.pt`, or click **Browse** to find it.
+4. Click **Save Configuration**.
+
+![Pretrained Model: the system and the path to best.pt](images/13_fallback_pretrained_model.png)
+
+### F3: Set up the other blocks and run
+
+1. **Image Directory:** point it at the test pictures, `/demo/workflow/dataset/apple_leaves/test/images`, as in Step 8.1.
+2. **Model Inference:** use the same settings as Step 8.2 (YOLO, Segmentation, confidence 0.25, image size 640, cuda). You won't see the green **Matches the connected Model Training step** banner, because there is no training step here. Set its server settings (the purple chip) as in Step 7.3, with **your own name** in the job working directory, spelled exactly as in Step 1.
+3. Click **Save New Version** (Step 9), then run it as in Step 10.
+4. When Model Inference shows **COMPLETED**, open **Smart Labeler** and look at the outlines, as in Step 11.3.
+
+> **Checkpoint:** you ran a trained AI model on Expanse and checked its outlines. The training scores (Step 11.2) come from your own full run, so look at those when it finishes.
 
 ---
 
@@ -342,11 +409,12 @@ A **checkpoint** is a file of model weights to start training from, such as `yol
 |---|---|
 | My changes didn't show up in the run | Click **Save New Version** before you click Run Workflow. |
 | **Out of memory** error | Lower **Batch size** in Model Training (Step 7.2), for example to 8. |
-| **No such file or directory** | Check the path for typos, and make sure you replaced **brijesh** with your own name. |
+| **No such file or directory** | Check the path for typos, and make sure you replaced **brijesh** with your own name, spelled the same way, in all four places (Steps 1, 7.3 for both blocks, and 10). |
 | The job is rejected because of the account | Check that the allocation and charge account are exactly `uot260` (Steps 4 and 10). |
 | The folder browser says your session has expired | Log out, log back in at **icicleai.tapis.io**, and try again. |
 | Too many or too few outlines | Change the **Confidence threshold** in Model Inference (Step 8.2). |
 | Training fails at the start while downloading the model | The compute node may not reach the internet. In Model Training, pick **Other checkpoint / my own weights…** and enter `/demo/workflow/weights/yolo11n-seg.pt` (see [Try it later](#try-it-later-use-a-different-yolo-checkpoint)). |
+| Training is still waiting or running when the session ends | Use the [fallback workflow](#fallback-run-inference-with-a-ready-trained-model) to see results now, and check your own run later. |
 | A step says **FAILED** | Click it and read the logs, then ask a mentor, or after the session see [Getting help](#getting-help). |
 
 ## Getting help
