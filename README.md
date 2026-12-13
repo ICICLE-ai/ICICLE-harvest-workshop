@@ -24,7 +24,7 @@ Step-by-step guides for the hands-on sessions. Each guide has its own folder, wi
 | **Proposal** | A candidate box the AI thinks *might* contain an object. Proposals still need a label. |
 | **Objectness** | A score for how likely a proposal is to be a real object rather than background. |
 | **Embedding** | A list of numbers that describes what an image patch looks like, so similar-looking objects get similar numbers. |
-| **Class support** | The embedding for one class (for example "rust spot"), built from the examples you labelled. |
+| **Class support** | The embedding for one class (for example "rust spot"), built from the examples you labeled. |
 | **IoU** | Intersection over Union: how much two boxes overlap, from 0 (not at all) to 1 (exactly). |
 | **NMS** | Non-maximum suppression: when boxes overlap a lot (high IoU), keeps the best one and drops the rest. |
 | **mAP** | Mean average precision: one accuracy score for a detection model. Higher is better. |

@@ -6,11 +6,11 @@
 2. **DINOv3** and **BioCLIP** turn each proposal into an embedding.
 3. A **triage** service asks you to label a small random *calibration batch*. It then auto-labels every proposal it is confident about and sends only the uncertain ones back to you, in small rounds.
 
-In the example run below, a person labelled **93** proposals and the triage decided the other **1,193** on its own. These automatic decisions are **not ground truth**: they are the triage's best guesses. The spot-check in Step 8, with its 95% range for the triage's accuracy, is how you judge whether to trust them.
+In the example run below, a person labeled **93** proposals and the triage decided the other **1,193** on its own. These automatic decisions are **not ground truth**: they are the triage's best guesses. The spot-check in Step 8, with its 95% range for the triage's accuracy, is how you judge whether to trust them.
 
 **Where to find it:** ICICLE services board → **Smart Labeling Service for Object Detection** → **Get started** (Dashboard)
 
-**What you'll use:** proposals and embeddings that have already been computed, on a zebra/giraffe wildlife dataset. ProtoRCD was developed on animal datasets like this one, so the same workflow suits **animal husbandry**, for example counting or identifying livestock in drone or camera images. You won't submit any HPC jobs. You'll go straight to labelling.
+**What you'll use:** proposals and embeddings that have already been computed, on a zebra/giraffe wildlife dataset. ProtoRCD was developed on animal datasets like this one, so the same workflow suits **animal husbandry**, for example counting or identifying livestock in drone or camera images. You won't submit any HPC jobs. You'll go straight to labeling.
 
 > New to a term such as SAHI, NMS or COCO JSON? See the glossary in the [README](../README.md#glossary).
 
@@ -74,32 +74,32 @@ Then click **Continue to human in the loop →** at the bottom of the page.
 
 ## Part C: Human in the loop
 
-### Step 4: Start a labelling session
+### Step 4: Start a labeling session
 
 | # | Field | Value |
 |---|---|---|
 | 1 | Classes | Type `zebra` and press **Enter**, then type `giraffe` and press **Enter**. **Background** is always available. |
 | 2 | Rounds | `10` (the number of review rounds you plan to do; you can add more later) |
 | | Batch size | `20` (proposals per round) |
-| | Calibration batch | `50` (labelled once, at the start) |
+| | Calibration batch | `50` (labeled once, at the start) |
 | | Seed | `0` (the same seed gives the same batches) |
 | 3 | | Click **Start session** |
 
-![Start a labelling session](images/04_start_labelling_session.png)
+![Start a labeling session](images/04_start_labelling_session.png)
 
 > If you see **Continue where you left off** on the right, it means you already have a session in progress. Click **Resume session** to go back to it. If you start a new session instead, the old one is discarded.
 
-### Step 5: Get to know the labelling screen
+### Step 5: Get to know the labeling screen
 
 ![Calibration batch](images/05_calibration_batch.png)
 
 | # | Control | What it does |
 |---|---|---|
 | 1 | **Class picker** | Pick a class (**Background**, **zebra** or **giraffe**), then click crops to give them that class. The numbers **0 / 1 / 2** are keyboard shortcuts. Use **Add a class** if you spot a new kind of object. |
-| 2 | **Rest are background** | Marks every crop you haven't labelled yet as Background |
+| 2 | **Rest are background** | Marks every crop you haven't labeled yet as Background |
 | 3 | **Submit calibration labels** | Becomes active once every crop in the batch has a label |
 | 4 | **Images / Crops** and **Crop context** (Tight / Some / Wide) | Switch between cropped proposals and full images, and choose how much surrounding area to show around each crop |
-| 5 | **Progress cards** | Show the current round, how many you've labelled, how many were auto-decided, how many are still deferred, and the spot-check accuracy |
+| 5 | **Progress cards** | Show the current round, how many you've labeled, how many were auto-decided, how many are still deferred, and the spot-check accuracy |
 
 ### Step 6: Label the calibration batch
 
@@ -107,7 +107,7 @@ Pick **zebra**, then click every zebra crop. Pick **giraffe**, then click every 
 
 ![Label crops](images/06_label_crops.png)
 
-When the counter shows **50 / 50 labelled**, click **Submit calibration labels** (1).
+When the counter shows **50 / 50 labeled**, click **Submit calibration labels** (1).
 
 ![Submit calibration labels](images/07_submit_calibration.png)
 
@@ -134,15 +134,15 @@ Label each batch in the same way and submit it. Keep watching the progress cards
 |---|---|---|
 | 1 | **Check the automatic decisions:** set a Sample size (for example `50`), then click **Draw a sample** | You label a random sample of the triage's own decisions. The page then reports the agreement and a 95% range for the triage's accuracy. Do this before you use the labels: the auto-decisions are not ground truth. If the accuracy is not good enough, add more rounds. |
 | 2 | **Review in the annotator:** click **Open in the annotator** | Opens the full images so you can confirm, fix, flag or delete every box. Keep both checkboxes ticked. Auto-decided boxes are flagged **auto-decided**, and undecided ones are added as `unknown` with a **Needs Review** flag. |
-| 3 | **Export as is:** click **Download COCO** or **Save next to the embeddings on HPC** | Gives you a COCO file of every labelled object. Your labels take priority, then spot-check corrections, then the triage's decisions. |
+| 3 | **Export as is:** click **Download COCO** or **Save next to the embeddings on HPC** | Gives you a COCO file of every labeled object. Your labels take priority, then spot-check corrections, then the triage's decisions. |
 
-The **Rounds** table at the bottom shows how many proposals you labelled, how many were auto-labelled, how many were cleared and how many were still deferred after each round.
+The **Rounds** table at the bottom shows how many proposals you labeled, how many were auto-labeled, how many were cleared and how many were still deferred after each round.
 
 ### Step 9: Review the triage results in the annotator
 
 The annotator opens with a review file in your export directory. Open the **File Explorer** to move between images. Then:
 
-- Use **Filter by flag → Auto-Decided** (1) to step through only the boxes the triage labelled on its own.
+- Use **Filter by flag → Auto-Decided** (1) to step through only the boxes the triage labeled on its own.
 - **Confirm** a box by removing its flag, or fix its label or outline with **Edit box**.
 - Flag anything doubtful as **Needs Review**, and delete wrong boxes.
 - **Save** writes your edits to the review file, and **Download** exports COCO or JSON.
@@ -158,7 +158,7 @@ All the annotator controls are explained in [Hands-on 2: Smart Labeler](../smart
 - [ ] I created a **ProtoRCD** pipeline.
 - [ ] I pointed it at the precomputed proposals and embeddings, using my own export directory.
 - [ ] I started a session with the classes `zebra` and `giraffe`.
-- [ ] I labelled and submitted the 50-crop calibration batch.
+- [ ] I labeled and submitted the 50-crop calibration batch.
 - [ ] I worked through the deferred rounds until **Nothing left to review**.
 - [ ] I drew a spot-check sample and/or reviewed the auto-decided boxes in the annotator.
 - [ ] I downloaded a COCO file.
