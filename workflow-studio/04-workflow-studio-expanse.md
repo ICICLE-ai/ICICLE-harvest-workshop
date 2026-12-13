@@ -19,6 +19,7 @@
 3. **Fill in the settings** (Steps 5 to 8): tell each block where the pictures are and how to work.
 4. **Run it on Expanse** (Steps 9 and 10).
 5. **Look at your results** (Step 11).
+6. **Optional, after the session:** [Try it later](#try-it-later) with a different model.
 
 ## Words to know
 
@@ -146,7 +147,7 @@ Click the gear icon on the **Model Training** block. On the **Model & data** tab
 | **Dataset .yaml** | data.yaml | The file in the dataset folder that describes the pictures. |
 | **Experiment name** | leaf_disease_train | Just a name for your run. You can change it. |
 
-> **Want to experiment?** The **Model** dropdown has other YOLO models. You can also pick **Other** and type the name of a different YOLO checkpoint from the internet. Bigger models can be more accurate but train more slowly.
+> **Keep YOLO11 Nano Seg for today's run.** The **Model** dropdown has other YOLO models, and you can also use a checkpoint from the internet. Save those for later: see [Try it later: use a different YOLO checkpoint](#try-it-later-use-a-different-yolo-checkpoint).
 
 ![Model Training: the Model & data tab](images/07_training_model_data.png)
 
@@ -280,6 +281,33 @@ Click the **Smart Labeler** block. It opens the test pictures with the outlines 
 
 ---
 
+## Try it later
+
+These are optional experiments for after the workshop session. They are **not** part of the steps above. Each one changes your saved template, so try them once your first run has finished.
+
+### Try it later: use a different YOLO checkpoint
+
+A **checkpoint** is a file of model weights to start training from, such as `yolo11n-seg.pt`. Besides the models in the **Model** dropdown, you can use any YOLO segmentation checkpoint published by Ultralytics.
+
+1. **Find a checkpoint name.** Open the Ultralytics segmentation page, <https://docs.ultralytics.com/tasks/segment>. The **Train** example shows a checkpoint name, for example `yolo26n-seg.pt`. Segmentation checkpoints end in `-seg.pt`.
+2. **Open the training settings.** Click the gear icon on the **Model Training** block and stay on the **Model & data** tab.
+3. **Choose "Other".** Open the **Model** dropdown and pick **Other checkpoint / my own weights…** at the bottom of the list.
+
+   ![Pick "Other checkpoint / my own weights…" in the Model dropdown](images/12_other_checkpoint_dropdown.png)
+
+4. **Enter the checkpoint.** A new box, **Checkpoint name or path**, appears under the dropdown. Type the name you found, for example `yolo26n-seg.pt`.
+
+   ![Type the checkpoint name in "Checkpoint name or path"](images/12_other_checkpoint_path.png)
+
+5. Click **Save Configuration**, then **Save New Version** (Step 9), then run the workflow again (Step 10).
+6. Compare the new **Visualization** scores (Step 11.2) with your first run.
+
+> **If the download fails or is slow:** when you type only a name, the job downloads the weights from the internet when it starts. Expanse compute nodes may not have internet access, and a big download can be slow, so the job may fail at the start of training. If that happens, enter this path in **Checkpoint name or path** instead. It points to weights that are already saved on Expanse:
+>
+> `/demo/workflow/weights/yolo11n-seg.pt`
+
+---
+
 ## Troubleshooting
 
 | Problem | How to fix it |
@@ -290,6 +318,7 @@ Click the **Smart Labeler** block. It opens the test pictures with the outlines 
 | The job is rejected because of the account | Check that the allocation and charge account are exactly `uot260` (Steps 4 and 10). |
 | The folder browser says your session has expired | Log out, log back in at **icicleai.tapis.io**, and try again. |
 | Too many or too few outlines | Change the **Confidence threshold** in Model Inference (Step 8.2). |
+| Training fails at the start while downloading the model | The compute node may not reach the internet. In Model Training, pick **Other checkpoint / my own weights…** and enter `/demo/workflow/weights/yolo11n-seg.pt` (see [Try it later](#try-it-later-use-a-different-yolo-checkpoint)). |
 | A step says **FAILED** | Click it and read the logs, then ask a mentor. |
 
 > Stuck for more than 5 minutes? Raise your hand and a mentor will come help. Good luck, and have fun!
