@@ -2,6 +2,8 @@
 
 **What it does:** In this guide you will train an AI model that looks at photos of apple leaves and draws outlines around spots of disease. You will run it on **Expanse**, the San Diego Supercomputer Center's (SDSC) supercomputer, straight from the No-Code Workflow Studio. You won't need a terminal at all.
 
+**How this builds on the earlier labs:** Labs 1–3 each did one part by hand. In [Image Lab](../image-lab/01-no-code-image-lab.md) you prepared pictures, and in [Smart Labeler](../smart-labeler/02-smart-labeler.md) and [ProtoRCD](../protorcd/03-protorcd.md) you labeled objects. Here you chain the next steps into one workflow: train a model on labeled pictures, run it on new pictures, and check its outlines in Smart Labeler.
+
 **You do not need to know how to code.** You will connect blocks on a screen, fill in a few settings and click Run. Go step by step. If something looks different from the pictures, raise your hand and a mentor will help. Trying this after the session? See [Getting help](#getting-help) at the end of this guide.
 
 ## Before you start
@@ -19,7 +21,7 @@
 3. **Fill in the settings** (Steps 5 to 8): tell each block where the pictures are and how to work.
 4. **Run it on Expanse** (Steps 9 and 10).
 5. **Look at your results** (Step 11).
-6. **Optional, after the session:** [Try it later](#try-it-later) with a different model.
+6. **Optional, after the session:** [Try it later](#try-it-later): change one setting, use your own pictures or try another model.
 
 ## Words to know
 
@@ -262,10 +264,13 @@ After you click Verify & launch, each block shows a badge, and it turns into **C
 
 Click the **Visualization** block. It shows your model's report card from training:
 
-- **mAP** measures how accurate the model is: **higher is better**. **Box** scores check the boxes around each spot, and **Mask** scores check the traced outlines.
-- **Training Details** lists the settings the run used, such as the model, epochs, image size and where the weights were saved.
+- **The four scores at the top** measure how accurate the model is: **higher is better**. **Box** scores check the box around each spot, and **Mask** scores check the traced outline.
+- **Training curves** show the model's mistakes (its "loss") after each epoch, so **lower is better**. The blue line is the training pictures and the orange line is pictures the model didn't train on (validation). If both go down, the model is learning.
+- Scroll down for more charts and **Training Details**, the settings the run used.
 
-![Visualization: the training scores and settings](images/11_visualization.png)
+**How to read the scores:** **mAP50** counts a guess as right when it overlaps the real spot by at least half, while **mAP50-95** is much stricter, so its number is always lower. Mask scores are usually lower than Box scores, because tracing an exact outline is harder than drawing a box around it.
+
+![Visualization: the training scores and training curves](images/11_visualization.png)
 
 #### 11.3 Click Smart Labeler to see the inference results
 
@@ -279,11 +284,34 @@ Click the **Smart Labeler** block. It opens the test pictures with the outlines 
 
 > **Checkpoint:** you trained a real AI model on Expanse, then checked its scores and its outlines.
 
+**What next?** Write down your four scores, then try to beat them: train for more **epochs**, pick a bigger **model**, or change the **confidence threshold**. Change **one setting at a time**, so you know what made the difference. See [Try it later](#try-it-later) for how.
+
 ---
 
 ## Try it later
 
 These are optional experiments for after the workshop session. They are **not** part of the steps above. Each one changes your saved template, so try them once your first run has finished.
+
+### Try it later: change one setting and compare
+
+Change **one** setting, click **Save Configuration** and **Save New Version** (Step 9), run the workflow again (Step 10), and compare with your first run.
+
+| Change | Where | What to look for |
+|---|---|---|
+| **Epochs:** 20 → 40 | Model Training, Hyperparameters tab (Step 7.2) | Scores often go up, but training takes longer. If the orange validation curve stops going down, more epochs won't help. |
+| **Model size:** Nano → Small (for example YOLO11 Small Seg) | Model Training, Model & data tab (Step 7.1) | A bigger model can score higher but trains more slowly and needs more GPU memory. |
+| **Initial learning rate (lr0):** 0.01 → 0.001 (or 0.02) | Model Training, Hyperparameters tab (Step 7.2) | A smaller learning rate makes smaller, more careful steps: the curves go down more smoothly but more slowly, so it may need more epochs. Too large a rate can make the curves jump up and down. |
+| **Image size:** 640 → 960 | Model Training, Hyperparameters tab (Step 7.2), **and** Model Inference (Step 8.2) | Bigger pictures keep more detail, which can help with small spots, but training is slower and uses more GPU memory. Set the same size in both blocks. If you get an "out of memory" error, lower **Batch size** to 8. |
+| **Confidence threshold:** 0.25 → 0.5 (or 0.1) | Model Inference (Step 8.2) | Doesn't change the scores. In Smart Labeler you'll see fewer outlines at 0.5 and more at 0.1, including more wrong ones. |
+
+### Try it later: use your own pictures
+
+The model in this guide learns from a prepared set of apple-leaf pictures, not from your own photos. There are two ways to bring in your own:
+
+- **Test the model on your own pictures.** Put your photos in a folder under your work dir on Expanse, point **Image Directory #2** at that folder (Step 8.1), and run again. This works best for pictures like the training set, close-ups of leaves with disease spots. A model trained only on apple leaves won't reliably find diseases on other crops.
+- **Train on your own crop**, for example photos of leaves from your own farm. You need the pictures **and** outlines drawn around each spot, which you can make in [Smart Labeler](../smart-labeler/02-smart-labeler.md). The trainer expects them in the YOLO layout shown in the **Dataset the trainer expects** box on the Model & data tab (a `data.yaml` file, with `images/` and `labels/` folders). Point **Image Directory #1** at that folder (Step 6).
+
+Not sure how to get your pictures onto Expanse, or how to turn your labels into that layout? Ask us (see [Getting help](#getting-help)).
 
 ### Try it later: use a different YOLO checkpoint
 
