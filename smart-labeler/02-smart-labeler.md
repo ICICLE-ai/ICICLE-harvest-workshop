@@ -4,7 +4,7 @@
 - **Class supports:** the 7-step pipeline you'll see today.
 - **ProtoRCD:** proposals, embeddings, and then human-in-the-loop triage.
 
-**Which one to use:** Class supports suits a dataset where you can label a few examples of each class and let the pipeline find the rest. ProtoRCD suits a large set of candidate objects (proposals) where human labelling time is the bottleneck: you only label the ones the system is unsure about.
+**Which one to use:** Class supports suits a dataset where you can label a few examples of each class and let the pipeline find the rest. ProtoRCD suits a large set of candidate objects (proposals) where human labeling time is the bottleneck: you only label the ones the system is unsure about.
 
 **Where to find it:** ICICLE services board → **Smart Labeling Service for Object Detection**
 
