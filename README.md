@@ -29,8 +29,12 @@ Step-by-step guides for the hands-on sessions. Each guide has its own folder, wi
 | **Expanse** | The San Diego Supercomputer Center's (SDSC) supercomputer, where the workshop jobs run. |
 | **HPC** | High-performance computing: large shared computers (supercomputers) for heavy jobs. |
 | **SLURM account / allocation** | The project account that pays for computer time on a supercomputer. |
+| **GPU** | Graphics processing unit: a chip that does lots of math at once, which makes AI training much faster. In the settings it's called `cuda`. |
 | **SAM3** | Segment Anything Model 3, an AI model that finds and outlines objects from a click, an example or a word. |
 | **SAHI** | Slicing Aided Hyper Inference: cuts a large image into overlapping tiles so small objects are easier to find. |
+| **YOLO** | "You Only Look Once": a family of fast AI models from Ultralytics that find objects (detection) or trace their outlines (segmentation) in one pass over an image. |
+| **Epoch** | One full pass through all the training pictures. Training for 20 epochs means the model studies every picture 20 times. |
+| **Hyperparameter** | A setting you choose before training that controls how the model learns, such as epochs, batch size or learning rate. The model doesn't learn it from the pictures. |
 | **Proposal** | A candidate box the AI thinks *might* contain an object. Proposals still need a label. |
 | **Objectness** | A score for how likely a proposal is to be a real object rather than background. |
 | **Embedding** | A list of numbers that describes what an image patch looks like, so similar-looking objects get similar numbers. |

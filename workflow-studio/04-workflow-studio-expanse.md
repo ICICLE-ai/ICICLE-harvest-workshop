@@ -40,6 +40,9 @@
 | **Queue** | A waiting line for computers. CPU jobs and GPU jobs have separate lines. |
 | **GPU** | A special chip that does lots of math at once. It makes AI training much faster. In the settings it's called `cuda`. |
 | **Training** | Showing the model lots of examples so it gets better at the task. |
+| **YOLO** | "You Only Look Once": the family of fast AI models you'll train. YOLO models can trace outlines (segmentation) in one pass over a picture. |
+| **Epoch** | One full pass through all the training pictures. 20 epochs means the model studies every picture 20 times. |
+| **Hyperparameter** | A setting you choose before training that controls how the model learns, such as epochs, batch size or learning rate (Step 7.2). |
 | **Inference** | Using the trained model to make guesses on new pictures. |
 | **Segmentation** | The model traces the exact outline of each sick spot. |
 | **Template** | Your saved workflow. You can run it again any time. |
@@ -277,10 +280,23 @@ Click **Save New Version** at the top right. **Do this every time you change any
 
 #### 11.1 Check the status
 
-After you click Verify & launch, each block shows a badge, and it turns into **COMPLETED** when that step is done.
+After you click Verify & launch, the page switches to your run. Each block shows a badge with its status, and the run's overall status is at the top right.
 
-- Click **Model Training** or **Model Inference** to see the status of that job and its logs. At the bottom of the logs, look for how many pictures **succeeded** and how many **failed**. If the failed count is 0, that step went well.
+| Badge | What it means | What to do |
+|---|---|---|
+| **PENDING** | The step hasn't started. Its block says what it's **waiting on**, for example "Waiting on: Model Training". | Nothing. It starts by itself when the step before it finishes. |
+| **SUBMITTING_JOB** | The job is being sent to Expanse. | Wait. |
+| **RUNNING** | The job is running on Expanse, or waiting in the GPU queue. | Wait. Training takes about 45 to 60 minutes. |
+| **COMPLETED** | The step finished. | Go on to the next step. |
+| **FAILED** | The step stopped with an error. | Click the block and read the logs (see below). |
+| **CANCELLED** | The job was stopped before it finished. | Click the block and read the logs. |
+
+![A run in progress: the Image Directory blocks are COMPLETED, Model Training is RUNNING, and the later steps are PENDING](images/11_run_status.png)
+
+- **Click a block to see its status and logs.** For Model Training and Model Inference, look at the bottom of the logs for how many pictures **succeeded** and how many **failed**. If the failed count is 0, that step went well.
 - When both jobs are **COMPLETED**, go on to Visualization and Smart Labeler.
+
+> **When to ask for help:** right away if a step shows **FAILED** or **CANCELLED**. Also ask if a step stays on **SUBMITTING_JOB** for more than 10 minutes, or if Model Training is still **RUNNING** after 75 minutes. During the session, raise your hand. After it, see [Getting help](#getting-help). If you're running out of time, use the [fallback workflow](#fallback-run-inference-with-a-ready-trained-model).
 
 #### 11.2 Click Visualization to see how well the model learned
 
