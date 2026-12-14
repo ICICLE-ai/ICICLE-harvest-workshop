@@ -57,6 +57,7 @@
 | Work dir | `/users/<your-name>/experimentation/` |
 | Containers dir | `/demo/workflow/containers` |
 | Allocation account | `uot260` |
+| Reservation code | `hworkshop` |
 | Training pictures | `/demo/workflow/dataset/apple_leaves` |
 | Test pictures | `/demo/workflow/dataset/apple_leaves/test/images` |
 
@@ -256,10 +257,11 @@ Click **Save New Version** at the top right. **Do this every time you change any
 | **CPU steps** | System `expanse-tapis-static`, queue `tapisShared` |
 | **GPU steps** | System `expanse-tapis-static`, queue `tapisGPUshared` |
 | **Charge account** | `uot260` |
+| **Reservation code** | `hworkshop` (in the same section, just below the charge account) |
 
 > The CPU steps card shows **0 steps**: in this workflow only Model Training and Model Inference run jobs, and both are GPU steps.
 
-![Run workflow: run type, where each step runs, and charge account](images/10_run_workflow.png)
+![Run workflow: run type, where each step runs, charge account and reservation code](images/10_run_workflow.png)
 
 3. Open **Storage & archive** and check these:
 
@@ -426,7 +428,7 @@ A **checkpoint** is a file of model weights to start training from, such as `yol
 | My changes didn't show up in the run | Click **Save New Version** before you click Run Workflow. |
 | **Out of memory** error | Lower **Batch size** in Model Training (Step 7.2), for example to 8. |
 | **No such file or directory** | Check the path for typos, and make sure you replaced **brijesh** with your own name, spelled the same way, in all four places (Steps 1, 7.3 for both blocks, and 10). |
-| The job is rejected because of the account | Check that the allocation and charge account are exactly `uot260` (Steps 4 and 10). |
+| The job is rejected because of the account | Check that the allocation and charge account are exactly `uot260` (Steps 4 and 10), and that the reservation code is exactly `hworkshop` (Step 10). |
 | The folder browser says your session has expired | Log out, log back in at **icicleai.tapis.io**, and try again. |
 | Too many or too few outlines | Change the **Confidence threshold** in Model Inference (Step 8.2). |
 | Training fails at the start while downloading the model | The compute node may not reach the internet. In Model Training, pick **Other checkpoint / my own weights…** and enter `/demo/workflow/weights/yolo11n-seg.pt` (see [Try it later](#try-it-later-use-a-different-yolo-checkpoint)). |
