@@ -14,7 +14,7 @@
 2. Sign in with your Google account, as in [Account setup](../account-setup/00-account-setup.md).
 3. From the list of services, choose **No-Code Workflow Studio**.
 
-> Wherever you see **brijesh** in a folder path in this guide or its pictures, replace it with **your own name**. For example, `/users/brijesh/experimentation/` becomes `/users/jsmith/experimentation/`. That way your files don't mix with anyone else's.
+> Wherever you see **brijesh** in a folder path in this guide or its pictures, replace it with **your own name**: the folder you created under `/users` in [Account setup, Step 11](../account-setup/00-account-setup.md#step-11-create-your-own-folder-on-expanse). For example, `/users/brijesh/experimentation/` becomes `/users/jsmith/experimentation/`. That way your files don't mix with anyone else's.
 >
 > You type this folder in **four places**: Run defaults (Step 1), the server settings for **Model Training** and for **Model Inference** (Step 7.3), and Run storage (Step 10).
 >
