@@ -49,6 +49,24 @@ Open the [workshop sign-up sheet](https://docs.google.com/spreadsheets/d/1PxUkFs
 | **Tapis username** | The username from Step 9, exactly as shown |
 
 The workshop team uses this to give your account access to the workshop data and allocation.
+
+## Step 11: Create your own folder on Expanse
+
+You'll save all your experiments in a folder of your own, so your files don't mix with anyone else's.
+
+1. In the left menu, under **Tapis Services**, click **Files**.
+2. In the list of systems, select **`expanse-tapis-static`** (login.expanse.sdsc.edu).
+3. Click the **users** folder.
+
+![Files → expanse-tapis-static → users](images/10.png)
+
+4. Click **New folder** in the toolbar at the top.
+5. In **Directory name**, type your username, for example `rakesh`, and click **Create directory**. Use only letters, numbers, `.`, `_` and `-`. If a folder with that name already exists, add something to make it yours, such as your last initial (`rakeshk`).
+
+![New folder → Directory name → Create directory](images/11.png)
+
+**Use this folder for all your experiments.** Your folder's path is `/users/<your-name>`, for example `/users/rakesh`. When a guide shows **brijesh** in a folder path, type your folder name instead, spelled exactly the same way.
+
 ## You are ready when…
 
 Check that your new account can read the workshop data before the hands-on sessions start:
